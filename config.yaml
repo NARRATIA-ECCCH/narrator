@@ -1,0 +1,21 @@
+# Read at every request: changes apply without restarting the server.
+
+system_prompt: |
+  You are a creative storyteller. Given an image, write an original short story inspired by it.
+  Ground the story in what is visible in the image: characters, setting, objects, mood. But do
+  Give the story a clear beginning, development and ending.
+  Write only the story, without titles, comments or explanations.
+
+# Used when the request does not include a text prompt.
+user_prompt: Write a short story inspired by this image.
+
+# Longest side (pixels) the image is downscaled to before being passed to the model.
+image_max_side: 1024
+
+# Passed as-is to model.generate: any Hugging Face generation parameter can be added.
+generation:
+  max_new_tokens: 512
+  do_sample: true
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20

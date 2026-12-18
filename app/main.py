@@ -14,7 +14,7 @@ CONFIG_PATH = "config.yaml"
 processor = AutoProcessor.from_pretrained(MODEL_ID)
 model = AutoModelForImageTextToText.from_pretrained(MODEL_ID, dtype=getattr(torch, DTYPE), device_map="auto").eval()
 
-app = FastAPI()
+app = FastAPI(title="Narratia Storytelling")
 
 
 @app.post("/generate")

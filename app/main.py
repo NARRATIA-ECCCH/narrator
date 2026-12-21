@@ -18,7 +18,7 @@ app = FastAPI(title="Narratia Storytelling")
 
 
 @app.post("/generate")
-def generate(image: UploadFile = File(...), text: str | None = Form(None)):
+def generate(image: UploadFile | None = File(None), text: str | None = Form(None)):
     # The config is read at every request: edits to config.yaml apply without restarting the server.
     with open(CONFIG_PATH) as f:
         config = yaml.safe_load(f)
@@ -26,13 +26,16 @@ def generate(image: UploadFile = File(...), text: str | None = Form(None)):
     if text is None:
         text = config["user_prompt"]
 
-    # Large images are downscaled: the number of visual tokens grows with the resolution.
-    pil_image = Image.open(io.BytesIO(image.file.read())).convert("RGB")
-    pil_image.thumbnail((config["image_max_side"], config["image_max_side"]))
+    content = [{"type": "text", "text": text}]
+    if image is not None:
+        # Large images are downscaled: the number of visual tokens grows with the resolution.
+        pil_image = Image.open(io.BytesIO(image.file.read())).convert("RGB")
+        pil_image.thumbnail((config["image_max_side"], config["image_max_side"]))
+        content = [{"type": "image", "image": pil_image}, {"type": "text", "text": text}]
 
     messages = [
         {"role": "system", "content": [{"type": "text", "text": config["system_prompt"]}]},
-        {"role": "user", "content": [{"type": "image", "image": pil_image}, {"type": "text", "text": text}]},
+        {"role": "user", "content": content},
     ]
     inputs = processor.apply_chat_template(
         messages,

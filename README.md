@@ -1,6 +1,6 @@
 # Storytelling
 
-Visual storytelling microservice of the Narratia pipeline. Given an image (and optionally a text prompt), it generates
+Visual storytelling microservice of the Narratia pipeline. Given an image and/or a text prompt, it generates
 a short story with a vision-language model. The default model is
 [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) (zero-shot); it can be replaced by any
 Hugging Face image-text-to-text model, including a fine-tuned checkpoint, through `MODEL_ID`.
@@ -11,7 +11,7 @@ Hugging Face image-text-to-text model, including a fine-tuned checkpoint, throug
 
 | Field   | Type   | Required | Description                                                          |
 |---------|--------|----------|----------------------------------------------------------------------|
-| `image` | file   | yes      | Image the story is generated from.                                   |
+| `image` | file   | no       | Image the story is generated from.                                   |
 | `text`  | string | no       | User prompt. If omitted, `user_prompt` from `config.yaml` is used.   |
 
 Response:

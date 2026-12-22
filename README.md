@@ -32,6 +32,15 @@ curl -X POST http://localhost:8001/generate \
 
 An interactive Swagger UI is available at `http://<host>:8001/docs`.
 
+### Status codes
+
+| Code  | Meaning                                                                                              |
+|-------|------------------------------------------------------------------------------------------------------|
+| `200` | Story generated.                                                                                     |
+| `400` | Empty request: neither `image` nor `text` is given.                                                  |
+| `422` | Invalid field, e.g. a text value sent in `image` instead of a file. `detail` names the field.       |
+| `500` | Internal error, e.g. the image file cannot be read or the GPU runs out of memory. See the container logs. |
+
 ## Configuration
 
 ### `config.yaml`

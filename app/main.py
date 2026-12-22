@@ -3,7 +3,7 @@ import os
 
 import torch
 import yaml
-from fastapi import FastAPI, File, Form, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
@@ -19,6 +19,9 @@ app = FastAPI(title="Narratia Storytelling")
 
 @app.post("/generate")
 def generate(image: UploadFile | None = File(None), text: str | None = Form(None)):
+    if image is None and text is None:
+        raise HTTPException(status_code=400, detail="Empty request: provide at least one of image, text.")
+
     # The config is read at every request: edits to config.yaml apply without restarting the server.
     with open(CONFIG_PATH) as f:
         config = yaml.safe_load(f)

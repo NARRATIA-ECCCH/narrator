@@ -1,6 +1,6 @@
-# Storytelling
+# Narrator
 
-Visual storytelling microservice of the Narratia pipeline. Given an image and/or a text prompt, it generates
+Narrator microservice of the Narratia pipeline. Given an image and/or a text prompt, it generates
 a short story with a vision-language model. The default model is
 [Qwen3-VL-8B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct) (zero-shot); it can be replaced by any
 Hugging Face image-text-to-text model, including a fine-tuned checkpoint, through `MODEL_ID`.
@@ -76,11 +76,11 @@ Requirements on the host:
   needed by `--gpus all` to expose the GPU to the container.
 
 ```bash
-docker build -t narratia-storytelling .
+docker build -t narratia-narrator .
 docker run --gpus all -p 8001:8000 --env-file .env \
   -v ~/.cache/huggingface:/hf_cache \
   -v $(pwd)/config.yaml:/srv/config.yaml \
-  narratia-storytelling
+  narratia-narrator
 ```
 
 - The weights (~17 GB) are downloaded on first start into the mounted Hugging Face cache and reused afterwards.
